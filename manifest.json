@@ -1,0 +1,31 @@
+{
+  "id": "io.github.mikaelcharbonneau.grok-build",
+  "name": "Grok Build",
+  "apiVersion": 1,
+  "minBuzzVersion": "1.0.21",
+  "description": "Run local Grok Build (grok agent stdio) agents in Buzz using your Grok login or XAI_API_KEY, with OS sandboxing, live models & effort, inline images, compaction, usage tracking, and Buzz MCP tools.",
+  "updates": {
+    "defaultEnabled": true
+  },
+  "discovery": {
+    "category": "agents",
+    "tags": [
+      "grok",
+      "grok-build",
+      "xai",
+      "acp",
+      "coding-agents"
+    ]
+  },
+  "host": {
+    "files": true,
+    "mcp": true,
+    "processes": [
+      {
+        "id": "grok",
+        "program": "grok",
+        "agentEnv": true
+      }
+    ]
+  }
+}

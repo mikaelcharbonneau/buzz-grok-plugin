@@ -1,0 +1,61 @@
+tagline: Run local Grok Build agents in Buzz with OS sandboxing and full MCP tools
+description: |
+  **Grok Build for Buzz** connects the official [Grok Build](https://x.ai) CLI
+  (`grok agent --no-leader stdio`) directly to Buzz Desktop as a first-class
+  local agent harness—with no third-party adapter required.
+
+  - **Uses your Grok login or API key:** Runs the genuine `grok` binary signed
+    in on your machine (`grok login` or `grok login --device-code`), or honors
+    `XAI_API_KEY` from your Buzz agent environment variables.
+  - **Live models & per-model reasoning effort:** Discovers models, context
+    windows, and allowed reasoning efforts directly from `grok`'s ACP
+    `initialize` response (`grok-4.6`, `grok-4.5`, etc.)—even before sign-in—and
+    switches both dynamically via `session/set_config_option`.
+  - **Full Buzz MCP tools:** Connects to Buzz's loopback HTTP MCP server for
+    reading threads, searching channels, editing canvases, managing memory, and
+    replying under the agent's own identity (`buzz__*`).
+  - **Inline images & text attachments:** Forwards Buzz chat images and small
+    UTF-8 text files inline into Grok Build sessions alongside saved disk paths.
+  - **Session controls, Activity & Usage:** Supports Buzz **Stop**
+    (`session/cancel`), **Compact** (`/compact`), **New session**, conversation
+    resume (`session/resume` / `session/load`) with clean fallback, Buzz
+    **Attention** timers/watches, live + saved **Activity** transcripts
+    (including plan entries), and **Usage** tracking from Grok's token and cost
+    telemetry.
+  - **Kernel-enforced OS sandbox & safety controls:** Places Grok Build's
+    top-level `--sandbox` (`workspace`, `read-only`, `strict`, `devbox`, or
+    `off`), `--permission-mode` (`default`, `acceptEdits`, `auto`, `dontAsk`,
+    `bypassPermissions`, `plan`), and tool/capability flags (`--deny Edit`,
+    `--deny Bash`, `--disable-web-search`, `--no-subagents`, `--no-plan`)
+    before `agent --no-leader stdio` so macOS Seatbelt / Linux Landlock
+    policies stay in-process.
+
+  Grok Build runs locally on your computer with your OS user's permissions, so
+  Buzz protected-agent containment is not supported.
+category: agents
+tags:
+  - grok
+  - grok-build
+  - xai
+  - acp
+  - coding-agents
+setup:
+  - title: Install and sign in to Grok Build
+    detail: >-
+      Install the Grok Build CLI (`curl -fsSL https://x.ai/cli/install.sh | bash`),
+      verify `grok --version`, and sign in with `grok login` (or
+      `grok login --device-code`). Alternatively, set `XAI_API_KEY` in the
+      agent's Buzz Environment variables.
+  - title: Install Grok Build for Buzz
+    detail: >-
+      In Buzz Desktop, open **Settings → Plugins → Manage plugins → Add**, enter
+      this plugin's GitHub repository (or choose **Browse** for a local checkout),
+      review the requested process, file, and MCP access, and enable **Grok Build**.
+  - title: Create a Grok Build agent
+    detail: >-
+      Open **Agents → New agent**, pick **Grok Build** under **Local**, choose a
+      model, reasoning effort, workspace, permission mode, and OS sandbox profile,
+      then mention the agent in any chat or channel.
+links:
+  docs: https://github.com/mikaelcharbonneau/buzz-grok-plugin#readme
+  support: https://github.com/mikaelcharbonneau/buzz-grok-plugin/issues

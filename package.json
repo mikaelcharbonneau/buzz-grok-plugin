@@ -1,0 +1,17 @@
+{
+  "name": "buzz-grok-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Buzz Desktop plugin for Grok Build over native ACP (grok agent stdio)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/unit.test.mjs test/e2e-protocol.test.mjs",
+    "test:live": "node --test test/live-grok.test.mjs",
+    "check": "npm run build && npm test && node scripts/audit.mjs"
+  }
+}
