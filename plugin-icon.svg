@@ -1,23 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#090A0F" />
-      <stop offset="55%" stop-color="#14151E" />
-      <stop offset="100%" stop-color="#221914" />
-    </linearGradient>
-    <radialGradient id="glow" cx="76%" cy="22%" r="54%">
-      <stop offset="0%" stop-color="#F97316" stop-opacity="0.34" />
-      <stop offset="100%" stop-color="#F97316" stop-opacity="0" />
-    </radialGradient>
-    <linearGradient id="arc" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="65%" stop-color="#FED7AA" />
-      <stop offset="100%" stop-color="#F97316" />
-    </linearGradient>
-  </defs>
-  <rect width="512" height="512" rx="112" fill="url(#bg)" />
-  <rect width="512" height="512" rx="112" fill="url(#glow)" />
-  <rect x="18" y="18" width="476" height="476" rx="96" fill="none" stroke="#FFFFFF" stroke-opacity="0.09" stroke-width="4" />
-  <path d="M 358 178 A 128 128 0 1 0 384 256 L 266 256" fill="none" stroke="url(#arc)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="386" cy="126" r="24" fill="#FB923C" />
+  <rect width="512" height="512" rx="112" fill="#FFFFFF" />
+  <rect x="6" y="6" width="500" height="500" rx="106" fill="none" stroke="#E4E4E7" stroke-width="6" />
+  <g transform="translate(88 64) scale(0.45)">
+    <path
+      fill="#09090B"
+      fill-rule="evenodd"
+      d="M 353 11.5
+         Q 373 0 393 11.5
+         L 726 203.5
+         Q 746 215 746 238
+         L 746 613
+         Q 746 636 726 647.5
+         L 393 839.5
+         Q 373 851 353 839.5
+         L 20 647.5
+         Q 0 636 0 613
+         L 0 238
+         Q 0 215 20 203.5
+         Z
+         M 44 225
+         L 697 225
+         Q 714 225 705.5 240
+         L 383 804
+         Q 373 821 373 801
+         L 373 443
+         Q 373 428 360 420.5
+         L 40 236
+         Q 32 231 44 225
+         Z"
+    />
+  </g>
 </svg>

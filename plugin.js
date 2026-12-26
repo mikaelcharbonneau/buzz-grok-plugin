@@ -2664,7 +2664,7 @@ class GrokRuntime {
 // from `ctx.react` with zero runtime imports.
 
 /**
- * Clean monochrome inline SVG icon for Grok Build in Buzz's Harness menu & cards.
+ * Crisp monochrome inline SVG icon for Grok Build in Buzz's Harness menu & cards.
  */
 function createHarnessIcon(react) {
   const h = react.createElement;
@@ -2676,17 +2676,15 @@ function createHarnessIcon(react) {
         width: dim,
         height: dim,
         viewBox: "0 0 24 24",
-        fill: "none",
-        stroke: "currentColor",
-        strokeWidth: "2",
-        strokeLinecap: "round",
-        strokeLinejoin: "round",
+        fill: "currentColor",
         "aria-hidden": hidden,
         focusable: "false",
         ...props,
       },
-      h("path", { d: "M 17.5 8 A 7.5 7.5 0 1 0 19.5 12 H 12.5" }),
-      h("circle", { cx: "18.8", cy: "5.2", r: "1.6", fill: "currentColor", stroke: "none" }),
+      h("path", {
+        fillRule: "evenodd",
+        d: "M11.48 1.3Q12 1 12.52 1.3L21.13 6.26Q21.64 6.56 21.64 7.15V16.85Q21.64 17.44 21.13 17.74L12.52 22.7Q12 23 11.48 22.7L2.87 17.74Q2.36 17.44 2.36 16.85V7.15Q2.36 6.56 2.87 6.26ZM3.49 6.82H20.38Q20.82 6.82 20.6 7.2L12.26 21.78Q12 22.22 12 21.71V12.45Q12 12.06 11.66 11.87L3.39 7.1Q3.18 6.97 3.49 6.82Z",
+      }),
     );
   };
 }
